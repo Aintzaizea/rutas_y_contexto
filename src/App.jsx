@@ -7,11 +7,16 @@ import { LoginPage } from './Autenticacion/pages/LoginPage'
 import { ProductsPage } from './public/pages/ProductsPage'
 import { FeaturePage } from './public/pages/FeaturePage'
 import { OffersPage } from './public/pages/OffersPage'
+import { DashboardPage } from './private/admin/pages/DashboardPage'
+import { ProfilePage } from './private/admin/pages/ProfilePage'
+import { NavBar } from './public/componentes/NavBar'
 
 function App() {
 
   return (
-    <>
+    <div className='rutasContainer'>
+      <p>Aquí van todas las rutas</p>
+      <NavBar/>
       <Routes>
         {/* AQUI VAN LAS RUTAS PÚBLICAS */}
         <Route element={<PublicLayout />}>
@@ -27,11 +32,15 @@ function App() {
           </Route>
           <Route path='*' element={<Navigate to='/' />} /> {/* esto es cuando escribes una dirección mal, pues te manda al index directo */}
 
-        {/* AQUÍ TENDRÍAMOS QUE METER LAS RUTAS PRIVADAS */}
-
+          {/* AQUÍ TENDRÍAMOS QUE METER LAS RUTAS PRIVADAS */}
+          <Route path='dashboard' element={<DashboardPage />} />
+          <Route path='perfil' element={<ProfilePage />} />
         </Route>
       </Routes>
-    </>
+
+    </div>
+
+
   )
 }
 

@@ -2,6 +2,14 @@
 
 export const NavBar = () => {
   return (
-    <div>NavBar</div>
+    <div>
+
+      <ul>
+        <li>
+          
+        </li>
+      </ul>
+
+    </div>
   )
 }

@@ -1,4 +1,5 @@
 import { Outlet } from "react-router"
+import { NavBar } from "../componentes/NavBar"
 
 
 export const PublicLayout = () => {
@@ -7,6 +8,7 @@ export const PublicLayout = () => {
       <header>
         <div>
           <h1>Este es el PublicLayout</h1>
+          <NavBar/>
         </div>
       </header>
 
