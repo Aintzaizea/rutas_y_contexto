@@ -1,16 +1,23 @@
 import { useContext } from "react"
 import { AuthContext } from "../../context/AuthContext"
+import { replace, useNavigate } from "react-router";
 
 
 export const LoginPage = () => {
-  const { user, isLoged, login, logout } = useContext(AuthContext)
+  const { login, isLoged, user, logout } = useContext(AuthContext)
+  const navigate = useNavigate()
+
+  const handleLogin = () => {
+    login(user)
+    navigate("/dashboard", {replace: true})
+  }
 
   return (
     <div>
       <h2> Página de LOGIN </h2>
       <p>Estado de conexión: {isLoged ? "Conectado" : "No estás conectado"}</p>
       {JSON.stringify(user)}
-      <button onClick={() => login(user)}>
+      <button onClick={handleLogin}>
         Inicio de sesión
       </button>
 

@@ -9,43 +9,52 @@ import { OffersPage } from './public/pages/OffersPage'
 import { DashboardPage } from './private/admin/pages/DashboardPage'
 import { ProfilePage } from './private/admin/pages/ProfilePage'
 import { NavBar } from './public/componentes/NavBar'
-import { AdminLayout } from './private/admin/layouts/AdminLayout'
+// import { AdminLayout } from './private/admin/layouts/AdminLayout'
+import { AuthProvider } from './context/AuthProvider'
+import { PrivateRoutes } from './routes/PrivateRoutes'
+import { PublicRoutes } from './routes/PublicRoutes'
 
 function App() {
 
   return (
-    <div className='rutasContainer'>
-      
-      <NavBar />
-      
-      <Routes>
-        {/* AQUI VAN LAS RUTAS PÚBLICAS */}
-        <Route element={<PublicLayout />}>
-          <Route path="/" element={<HomePage />} /> {/* inicio */}
-          <Route path="/index" element={<Navigate to='/' />} /> {/* nos redirige a inicio  */}
-          <Route path="/login" element={<LoginPage />} /> {/* login */}
-          <Route path="/productos" element={<ProductsPage />}>
+    <AuthProvider>
 
-            <Route path="tendencias" element={<FeaturePage />} /> {/* tendencias y ofertas son hijas de ProductsPage */}
-            <Route path="ofertas" element={<OffersPage />} />
+      <div className='rutasContainer'>
 
+        <NavBar />
+
+        <Routes>
+          {/* AQUI VAN LAS RUTAS PÚBLICAS */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<HomePage />} /> {/* inicio */}
+            <Route path="/index" element={<Navigate to='/' />} /> {/* nos redirige a inicio  */}
+            <Route path="/productos" element={<ProductsPage />}>
+
+              <Route path="tendencias" element={<FeaturePage />} /> {/* tendencias y ofertas son hijas de ProductsPage */}
+              <Route path="ofertas" element={<OffersPage />} />
+
+            </Route>
+            <Route element={<PublicRoutes />}>
+              <Route path='login' element={<LoginPage />} />
+            </Route>
           </Route>
 
-        </Route>
-        <Route path='*' element={<Navigate to='/' />} /> {/* esto es cuando escribes una dirección mal, pues te manda al index directo */}
+          {/* AQUÍ TENDRÍAMOS QUE METER LAS RUTAS PRIVADAS */}
 
-        {/* AQUÍ TENDRÍAMOS QUE METER LAS RUTAS PRIVADAS */}
+          <Route element={<PrivateRoutes requiredRole={"admin"} />}>
+            <Route path='/dashboard' element={<DashboardPage />} />
+            <Route path='/perfil' element={<ProfilePage />} />
+          </Route>
+          <Route path='*' element={<Navigate to='/' />} /> {/* esto es cuando escribes una dirección mal, pues te manda al index directo */}
 
-        <Route element={<AdminLayout />}>
-          <Route path='/dashboard' element={<DashboardPage />} />
-          <Route path='/perfil' element={<ProfilePage />} />
-        </Route>
-      </Routes>
+        </Routes>
 
-    </div>
+      </div>
 
+    </AuthProvider>
 
   )
 }
+
 
 export default App
