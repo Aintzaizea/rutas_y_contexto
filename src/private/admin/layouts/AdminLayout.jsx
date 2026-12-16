@@ -10,7 +10,7 @@ export const AdminLayout = () => {
 
 
       <main>
-        {/* <Outlet /> */}
+        <Outlet />
       </main>
 
 

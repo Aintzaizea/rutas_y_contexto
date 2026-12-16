@@ -2,6 +2,6 @@
 
 export const ProfilePage = () => {
   return (
-    <div>ProfilePage</div>
+    <div><h1>Esta es la página del perfil</h1></div>
   )
 }
