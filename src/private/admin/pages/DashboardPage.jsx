@@ -2,6 +2,6 @@
 
 export const DashboardPage = () => {
   return (
-    <div>DashboardPage</div>
+    <div><h1>Este es el dashboard</h1></div>
   )
 }

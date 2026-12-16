@@ -1,0 +1,24 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 2.2rem;
+    min-height: 100vh;
+}
+
+ul {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+    
+    
+}
+
+a {
+    text-decoration: none;
+}
+

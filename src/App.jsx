@@ -1,4 +1,3 @@
-
 import { Navigate, Route, Routes } from 'react-router'
 import { PublicLayout } from "./public/layouts/PublicLayout"
 import './App.css'
@@ -16,8 +15,9 @@ function App() {
 
   return (
     <div className='rutasContainer'>
-      <p>Aquí van todas las rutas</p>
+      
       <NavBar />
+      
       <Routes>
         {/* AQUI VAN LAS RUTAS PÚBLICAS */}
         <Route element={<PublicLayout />}>
@@ -25,8 +25,7 @@ function App() {
           <Route path="/index" element={<Navigate to='/' />} /> {/* nos redirige a inicio  */}
           <Route path="/login" element={<LoginPage />} /> {/* login */}
           <Route path="/productos" element={<ProductsPage />}>
-            {/* Ruta index: contenido por defecto al entrar exactamente a /products */}
-            {/* <Route index element={<ProductsPage />} /> cuando entramos en /productos nos lleva directamente aquí */}
+
             <Route path="tendencias" element={<FeaturePage />} /> {/* tendencias y ofertas son hijas de ProductsPage */}
             <Route path="ofertas" element={<OffersPage />} />
 
@@ -39,7 +38,7 @@ function App() {
 
         <Route element={<AdminLayout />}>
           <Route path='/dashboard' element={<DashboardPage />} />
-          <Route path='/perfil' element={<ProfilePage/>} />
+          <Route path='/perfil' element={<ProfilePage />} />
         </Route>
       </Routes>
 

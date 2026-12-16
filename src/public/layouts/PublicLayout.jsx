@@ -7,7 +7,7 @@ export const PublicLayout = () => {
     <>
       <header>
         <div>
-          <h1>Este es el PublicLayout</h1>
+          
           
         </div>
       </header>
