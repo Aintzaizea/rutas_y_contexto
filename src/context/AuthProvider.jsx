@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { AuthContext } from "./AuthContext"
+import { Navigate, replace } from "react-router";
 
 export const AuthProvider = ({children}) => {
     const [user, setUser] = useState();
@@ -16,6 +17,8 @@ export const AuthProvider = ({children}) => {
     const logout = () => {
         setUser()
         setIsLoged(false)
+        localStorage.removeItem("user")
+        Navigate("/", {replace: true})
     }
 
   return (

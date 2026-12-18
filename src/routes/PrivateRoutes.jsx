@@ -9,6 +9,6 @@ export const PrivateRoutes = ({requiredRole}) => {
 
   return (isLoged && user?.role === requiredRole)
     ? <Outlet/>
-    : <Navigate replace to="/login" />
+    : <Navigate replace to="/" />
       
 }
